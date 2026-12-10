@@ -1,6 +1,6 @@
 "use client";
 
-import { AnswerOption, FreakyType, QUESTIONS } from "@/data/questions"
+import { AnswerOption, FreakyType, Question } from "@/data/questions"
 import { useState } from "react"
 import { Progress } from "@/components/ui/progress"
 import { TextOption } from "@/components/options/text-option"
@@ -8,17 +8,18 @@ import { Button } from "@/components/ui/button"
 import { ArrowLeft, ChevronsRight, Home } from "lucide-react"
 
 interface QuestionScreenProps {
+  questions: Question[];
   onComplete: (scores: Record<FreakyType, number>) => void;
   onHome: () => void;
 }
 
-export function QuestionScreen({ onComplete, onHome }: QuestionScreenProps) {
-  const [answers, setAnswers] = useState<number[]>([]);
+export function QuestionScreen({ questions, onComplete, onHome }: QuestionScreenProps) {
+  const [answers, setAnswers] = useState<(number | null)[]>([]);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
 
   const currentIndex = answers.length;
-  const currentQuestion = QUESTIONS[currentIndex];
-  const progress = (currentIndex / QUESTIONS.length) * 100;
+  const currentQuestion = questions[currentIndex];
+  const progress = (currentIndex / questions.length) * 100;
 
   if (!currentQuestion) return null;
 
@@ -42,7 +43,7 @@ export function QuestionScreen({ onComplete, onHome }: QuestionScreenProps) {
         <div className="flex-1 space-y-2">
           <div className="flex justify-between text-xs text-muted-foreground">
           <span>
-            Frage {currentIndex + 1} von {QUESTIONS.length}
+            Frage {currentIndex + 1} von {questions.length}
           </span>
             <span>{Math.round(progress)}%</span>
           </div>
