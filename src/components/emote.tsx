@@ -2,6 +2,7 @@
 
 import { EMOTES, EmoteTag } from "@/data/emotes"
 import { cn } from "@/lib/utils"
+import { useDeviceInfo } from "@/hooks/browser"
 
 interface EmoteProps {
   tag?: EmoteTag;
@@ -13,6 +14,7 @@ interface EmoteProps {
 }
 
 export function Emote({ tag, id, size = '4x', alt, eager = false, className}: EmoteProps) {
+  const { isWebkit } = useDeviceInfo();
   const emoteId = tag ? EMOTES[tag] : id;
   if (!emoteId) return null;
 
@@ -20,7 +22,7 @@ export function Emote({ tag, id, size = '4x', alt, eager = false, className}: Em
 
   return (
     <picture>
-      <source srcSet={`${baseUrl}.avif`} type="image/avif" />
+      {!isWebkit && <source srcSet={`${baseUrl}.avif`} type="image/avif" />}
       <source srcSet={`${baseUrl}.webp`} type="image/webp" />
       <source srcSet={`${baseUrl}.gif`} type="image/gif" />
       <source srcSet={`${baseUrl}.png`} type="image/png" />
