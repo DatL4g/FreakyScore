@@ -59,11 +59,10 @@ export function TernaryChart({ size, padding, results }: TernaryChartProps) {
         />
 
         {/* Ecke Oben: Innocent */}
-        <foreignObject x={top.x - 45} y={top.y - 52} width="90" height="48">
+        <foreignObject x={top.x - 45} y={top.y - 26} width="90" height="48">
           <div className="flex flex-col items-center justify-center text-center">
-            <Emote tag="innocent" className="h-6 w-6" />
             <span className="text-[11px] font-semibold tracking-tight">
-              Innocent {results.percentages.innocent}%
+              Innocent
             </span>
           </div>
         </foreignObject>
@@ -76,9 +75,8 @@ export function TernaryChart({ size, padding, results }: TernaryChartProps) {
           height="48"
         >
           <div className="flex flex-col items-center justify-center text-center">
-            <Emote tag="comfi" className="h-6 w-6" />
             <span className="text-[11px] font-semibold tracking-tight">
-              Cuck {results.percentages.cuck}%
+              Cuck
             </span>
           </div>
         </foreignObject>
@@ -91,9 +89,8 @@ export function TernaryChart({ size, padding, results }: TernaryChartProps) {
           height="48"
         >
           <div className="flex flex-col items-center justify-center text-center">
-            <Emote tag="gooning" className="h-6 w-6" />
             <span className="text-[11px] font-semibold tracking-tight">
-              Gooner {results.percentages.gooner}%
+              Gooner
             </span>
           </div>
         </foreignObject>

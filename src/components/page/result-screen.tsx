@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { RotateCcw } from "lucide-react"
 import { evaluateScores } from "@/lib/triangle-math"
 import { TernaryChart } from "@/components/ternary-chart"
+import { FreakyBar } from "@/components/freaky-bar"
 
 interface ResultScreenProps {
   scores: Record<FreakyType, number>;
@@ -33,6 +34,7 @@ export function ResultScreen({ scores, onRestart, onHome }: ResultScreenProps) {
       </div>
 
       <TernaryChart size={size} padding={padding} results={evaluation} />
+      <FreakyBar percentages={evaluation.percentages} />
 
       <div className="w-full flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
         <Button

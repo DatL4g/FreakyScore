@@ -8,10 +8,11 @@ interface EmoteProps {
   id?: string;
   size?: '1x' | '2x' | '3x' | '4x';
   alt?: string;
+  eager?: boolean;
   className?: string;
 }
 
-export function Emote({ tag, id, size = '4x', alt, className}: EmoteProps) {
+export function Emote({ tag, id, size = '4x', alt, eager = false, className}: EmoteProps) {
   const emoteId = tag ? EMOTES[tag] : id;
   if (!emoteId) return null;
 
@@ -28,7 +29,7 @@ export function Emote({ tag, id, size = '4x', alt, className}: EmoteProps) {
       <img
         src={`${baseUrl}.webp`}
         alt={alt ?? tag ?? '7TV Emote'}
-        loading="lazy"
+        loading={eager ? "eager" : "lazy"}
         decoding="async"
         className={cn('inline-block object-contain select-none', className)}
         />
