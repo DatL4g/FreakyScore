@@ -5,14 +5,14 @@ import { useState } from "react"
 import { Progress } from "@/components/ui/progress"
 import { TextOption } from "@/components/options/text-option"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, ChevronRight, ChevronsRight, SkipForward } from "lucide-react"
+import { ArrowLeft, ChevronsRight, Home } from "lucide-react"
 
 interface QuestionScreenProps {
   onComplete: (scores: Record<FreakyType, number>) => void;
-  onBack: () => void;
+  onHome: () => void;
 }
 
-export function QuestionScreen({ onComplete, onBack }: QuestionScreenProps) {
+export function QuestionScreen({ onComplete, onHome }: QuestionScreenProps) {
   const [answers, setAnswers] = useState<number[]>([]);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
 
@@ -27,32 +27,8 @@ export function QuestionScreen({ onComplete, onBack }: QuestionScreenProps) {
   );
 
   return (
-    <div className="w-full max-w-xl mx-auto flex flex-col space-y-8">
-      <div className="space-y-2">
-        <div className="flex justify-between text-xs text-muted-foreground">
-          <span>
-            Frage {currentIndex + 1} von {QUESTIONS.length}
-          </span>
-          <span>{Math.round(progress)}%</span>
-        </div>
-        <Progress value={progress} className="h-2" />
-      </div>
-
-      <h2 className="text-2xl sm:text-3xl tracking-tight text-center leading-snug">
-        {currentQuestion.question}
-      </h2>
-
-      <div>
-        {isVisualGrid ? (<div></div>) : (
-          <TextOption
-            questionId={currentQuestion.id}
-            options={currentQuestion.options}
-            selectedIndex={selectedOption}
-            onSelect={setSelectedOption} />
-        )}
-      </div>
-
-      <div className="flex items-center gap-3 pt-2">
+    <div className="w-full max-w-xl mx-auto min-h-screen flex flex-col py-6 px-4">
+      <div className="flex items-center gap-3 shrink-0">
         <Button
           variant="outline"
           size="icon"
@@ -63,21 +39,58 @@ export function QuestionScreen({ onComplete, onBack }: QuestionScreenProps) {
           <ArrowLeft className="h-5 w-5" />
         </Button>
 
-        <Button
-          onClick={() => {}}
-          disabled={selectedOption === null}
-          className="h-11 flex-1">
-          Weiter
-        </Button>
+        <div className="flex-1 space-y-2">
+          <div className="flex justify-between text-xs text-muted-foreground">
+          <span>
+            Frage {currentIndex + 1} von {QUESTIONS.length}
+          </span>
+            <span>{Math.round(progress)}%</span>
+          </div>
+          <Progress value={progress} className="h-2" />
+        </div>
 
         <Button
-          variant="secondary"
-          onClick={() => {}}
-          disabled={false}
-          className="h-11 px-4 shrink-0 gap-1.5">
-          <span>Skip (3)</span>
-          <ChevronsRight className="h-4 w-4" />
+          variant="outline"
+          size="icon"
+          onClick={onHome}
+          aria-label="Home"
+          className="h-11 w-11 shrink-0">
+          <Home className="h-5 w-5" />
         </Button>
+      </div>
+
+      <div className="flex-1 flex flex-col justify-center space-y-8 py-8">
+        <h2 className="text-2xl sm:text-3xl tracking-tight text-center leading-snug">
+          {currentQuestion.question}
+        </h2>
+
+        <div>
+          {isVisualGrid ? (<div></div>) : (
+            <TextOption
+              questionId={currentQuestion.id}
+              options={currentQuestion.options}
+              selectedIndex={selectedOption}
+              onSelect={setSelectedOption} />
+          )}
+        </div>
+
+        <div className="flex items-center gap-3 pt-2">
+          <Button
+            onClick={() => {}}
+            disabled={selectedOption === null}
+            className="h-11 flex-1">
+            Weiter
+          </Button>
+
+          <Button
+            variant="secondary"
+            onClick={() => {}}
+            disabled={false}
+            className="h-11 px-4 shrink-0 gap-1.5">
+            <span>Skip (3)</span>
+            <ChevronsRight className="h-4 w-4" />
+          </Button>
+        </div>
       </div>
     </div>
   )

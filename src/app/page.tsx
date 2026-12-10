@@ -5,17 +5,18 @@ import { QuestionScreen } from "@/components/page/question-screen"
 import { useState } from "react"
 
 export default function Page() {
-  const [started, setStarted] = useState(false)
+  const [screen, setScreen] = useState(0);
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-4 bg-background">
-      {started ? (
-        <QuestionScreen
-          onComplete={() => {}}
-          onBack={() => setStarted(false)}
-        />
-      ) : (
-        <HomeScreen onStart={() => setStarted(true)} />
+    <main className="min-h-screen flex flex-col p-4 bg-background">
+      {screen === 0 && (
+        <div className="flex-1 flex items-center justify-center">
+          <HomeScreen onStart={() => setScreen(1)} />
+        </div>
+      )}
+
+      {screen === 1 && (
+        <QuestionScreen onComplete={() => {}} onHome={() => setScreen(0)} />
       )}
     </main>
   )
