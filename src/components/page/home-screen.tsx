@@ -4,7 +4,11 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Emote } from "@/components/emote"
 
-export function HomeScreen() {
+interface HomeScreenProps {
+  onStart: () => void;
+}
+
+export function HomeScreen({ onStart } : HomeScreenProps) {
   return (
     <div className="w-full max-w-2xl mx-auto flex flex-col items-center space-y-8">
 
@@ -42,7 +46,7 @@ export function HomeScreen() {
         </Card>
       </div>
 
-      <Button size="lg" className="w-full sm:w-auto px-8">Starten</Button>
+      <Button size="lg" className="w-full sm:w-auto px-8" onClick={onStart}>Starten</Button>
     </div>
   );
 }

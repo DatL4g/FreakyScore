@@ -1,0 +1,84 @@
+"use client";
+
+import { AnswerOption, FreakyType, QUESTIONS } from "@/data/questions"
+import { useState } from "react"
+import { Progress } from "@/components/ui/progress"
+import { TextOption } from "@/components/options/text-option"
+import { Button } from "@/components/ui/button"
+import { ArrowLeft, ChevronRight, ChevronsRight, SkipForward } from "lucide-react"
+
+interface QuestionScreenProps {
+  onComplete: (scores: Record<FreakyType, number>) => void;
+  onBack: () => void;
+}
+
+export function QuestionScreen({ onComplete, onBack }: QuestionScreenProps) {
+  const [answers, setAnswers] = useState<number[]>([]);
+  const [selectedOption, setSelectedOption] = useState<number | null>(null);
+
+  const currentIndex = answers.length;
+  const currentQuestion = QUESTIONS[currentIndex];
+  const progress = (currentIndex / QUESTIONS.length) * 100;
+
+  if (!currentQuestion) return null;
+
+  const isVisualGrid = currentQuestion.options.some(
+    (opt) => opt.type === 'emote' || opt.type === 'image'
+  );
+
+  return (
+    <div className="w-full max-w-xl mx-auto flex flex-col space-y-8">
+      <div className="space-y-2">
+        <div className="flex justify-between text-xs text-muted-foreground">
+          <span>
+            Frage {currentIndex + 1} von {QUESTIONS.length}
+          </span>
+          <span>{Math.round(progress)}%</span>
+        </div>
+        <Progress value={progress} className="h-2" />
+      </div>
+
+      <h2 className="text-2xl sm:text-3xl tracking-tight text-center leading-snug">
+        {currentQuestion.question}
+      </h2>
+
+      <div>
+        {isVisualGrid ? (<div></div>) : (
+          <TextOption
+            questionId={currentQuestion.id}
+            options={currentQuestion.options}
+            selectedIndex={selectedOption}
+            onSelect={setSelectedOption} />
+        )}
+      </div>
+
+      <div className="flex items-center gap-3 pt-2">
+        <Button
+          variant="outline"
+          size="icon"
+          onClick={() => {}}
+          disabled={currentIndex === 0}
+          aria-label="Vorherige Frage"
+          className="h-11 w-11 shrink-0">
+          <ArrowLeft className="h-5 w-5" />
+        </Button>
+
+        <Button
+          onClick={() => {}}
+          disabled={selectedOption === null}
+          className="h-11 flex-1">
+          Weiter
+        </Button>
+
+        <Button
+          variant="secondary"
+          onClick={() => {}}
+          disabled={false}
+          className="h-11 px-4 shrink-0 gap-1.5">
+          <span>Skip (3)</span>
+          <ChevronsRight className="h-4 w-4" />
+        </Button>
+      </div>
+    </div>
+  )
+}

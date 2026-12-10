@@ -1,10 +1,22 @@
-import { Button } from "@/components/ui/button"
+"use client";
+
 import { HomeScreen } from "@/components/page/home-screen"
+import { QuestionScreen } from "@/components/page/question-screen"
+import { useState } from "react"
 
 export default function Page() {
+  const [started, setStarted] = useState(false)
+
   return (
     <main className="min-h-screen flex items-center justify-center p-4 bg-background">
-      <HomeScreen />
+      {started ? (
+        <QuestionScreen
+          onComplete={() => {}}
+          onBack={() => setStarted(false)}
+        />
+      ) : (
+        <HomeScreen onStart={() => setStarted(true)} />
+      )}
     </main>
   )
 }
