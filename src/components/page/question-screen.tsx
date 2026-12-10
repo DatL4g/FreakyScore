@@ -21,11 +21,44 @@ export function QuestionScreen({ questions, onComplete, onHome }: QuestionScreen
   const currentQuestion = questions[currentIndex];
   const progress = (currentIndex / questions.length) * 100;
 
+  const usedSkips = answers.filter((answer) => answer === null).length;
+  const skipsLeft = 3 - usedSkips;
+
   if (!currentQuestion) return null;
 
+  const isLastQuestion = currentIndex === questions.length - 1;
   const isVisualGrid = currentQuestion.options.some(
     (opt) => opt.type === 'emote' || opt.type === 'image'
   );
+
+  const advanceQuestion = (choice: number | null) => {
+     const updated = [...answers, choice];
+
+     if (updated.length === questions.length) {
+
+     } else {
+       setAnswers(updated);
+       setSelectedOption(null);
+     }
+  };
+
+  const handleNext = () => {
+    if (selectedOption === null) return;
+    advanceQuestion(selectedOption);
+  }
+
+  const handleSkip = () => {
+    if (skipsLeft <= 0) return;
+    advanceQuestion(null);
+  }
+
+  const handleBack = () => {
+    if (currentIndex === 0) return;
+
+    const previousChoice = answers[currentIndex - 1];
+    setAnswers((prev) => prev.slice(0, -1));
+    setSelectedOption(previousChoice);
+  };
 
   return (
     <div className="w-full max-w-xl mx-auto min-h-screen flex flex-col py-6 px-4">
@@ -33,7 +66,7 @@ export function QuestionScreen({ questions, onComplete, onHome }: QuestionScreen
         <Button
           variant="outline"
           size="icon"
-          onClick={() => {}}
+          onClick={handleBack}
           disabled={currentIndex === 0}
           aria-label="Vorherige Frage"
           className="h-11 w-11 shrink-0">
@@ -77,18 +110,18 @@ export function QuestionScreen({ questions, onComplete, onHome }: QuestionScreen
 
         <div className="flex items-center gap-3 pt-2">
           <Button
-            onClick={() => {}}
+            onClick={handleNext}
             disabled={selectedOption === null}
             className="h-11 flex-1">
-            Weiter
+            {isLastQuestion ? "Auswertung" : "Weiter"}
           </Button>
 
           <Button
             variant="secondary"
-            onClick={() => {}}
+            onClick={handleSkip}
             disabled={false}
             className="h-11 px-4 shrink-0 gap-1.5">
-            <span>Skip (3)</span>
+            <span>Skip ({skipsLeft})</span>
             <ChevronsRight className="h-4 w-4" />
           </Button>
         </div>
