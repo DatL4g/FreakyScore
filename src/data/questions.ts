@@ -59,5 +59,47 @@ export const QUESTIONS: Question[] = [
         weights: { innocent: 0, cuck: 3, gooner: 0 },
       }
     ]
+  },
+  {
+    id: "friends-circle",
+    question: "Wer bist du im Freundeskreis?",
+    options: [
+      {
+        type: "text",
+        label: "Third Wheel",
+        weights: { innocent: 0, cuck: 3, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Beziehungsratgeber",
+        weights: { innocent: 3, cuck: 0, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Single auf ständiger Suche",
+        weights: { innocent: 0, cuck: 0, gooner: 3 },
+      }
+    ]
+  },
+  {
+    id: "sleep-schedule",
+    question: "Wann gehst du normalerweise schlafen?",
+    options: [
+      {
+        type: "text",
+        label: "Vor 23 Uhr",
+        weights: { innocent: 3, cuck: 0, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Irgendwann zwischen 0 und 2 Uhr",
+        weights: { innocent: 1, cuck: 2, gooner: 3 },
+      },
+      {
+        type: "text",
+        label: "Wenn die Vögel anfangen zu zwitschern",
+        weights: { innocent: 0, cuck: 0, gooner: 3 },
+      }
+    ]
   }
 ]

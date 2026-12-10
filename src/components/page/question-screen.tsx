@@ -6,6 +6,7 @@ import { Progress } from "@/components/ui/progress"
 import { TextOption } from "@/components/options/text-option"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft, ChevronsRight, Home } from "lucide-react"
+import { VisualOption } from "@/components/options/visual-option"
 
 interface QuestionScreenProps {
   questions: Question[];
@@ -110,7 +111,12 @@ export function QuestionScreen({ questions, onComplete, onHome }: QuestionScreen
         </h2>
 
         <div>
-          {isVisualGrid ? (<div></div>) : (
+          {isVisualGrid ? (
+            <VisualOption
+              options={currentQuestion.options}
+              selectedIndex={selectedOption}
+              onSelect={setSelectedOption} />
+          ) : (
             <TextOption
               questionId={currentQuestion.id}
               options={currentQuestion.options}
