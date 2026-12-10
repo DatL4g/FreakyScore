@@ -35,7 +35,18 @@ export function QuestionScreen({ questions, onComplete, onHome }: QuestionScreen
      const updated = [...answers, choice];
 
      if (updated.length === questions.length) {
+       const finalScores = updated.reduce<Record<FreakyType, number>>((acc, chosenIndex, questionIndex) => {
+         if (chosenIndex === null) return acc;
 
+         const weights = questions[questionIndex].options[chosenIndex].weights;
+         return {
+           innocent: acc.innocent + weights.innocent,
+           cuck: acc.cuck + weights.cuck,
+           gooner: acc.gooner + weights.gooner
+         };
+       }, { innocent: 0, cuck: 0, gooner: 0 });
+
+       onComplete(finalScores);
      } else {
        setAnswers(updated);
        setSelectedOption(null);
