@@ -25,7 +25,7 @@ export default function Page() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col p-4 bg-background">
+    <main className="min-h-dvh flex flex-col p-4 bg-background">
       {screen === 0 && (
         <div className="flex-1 flex items-center justify-center">
           <HomeScreen onStart={handleStart} />

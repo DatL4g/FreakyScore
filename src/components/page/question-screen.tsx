@@ -73,7 +73,7 @@ export function QuestionScreen({ questions, onComplete, onHome }: QuestionScreen
   };
 
   return (
-    <div className="w-full max-w-xl mx-auto min-h-screen flex flex-col py-6 px-4">
+    <div className="w-full max-w-xl mx-auto flex-1 flex flex-col py-6 px-4">
       <div className="flex items-center gap-3 shrink-0">
         <Button
           variant="outline"
