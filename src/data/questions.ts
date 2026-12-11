@@ -500,4 +500,31 @@ export const QUESTIONS: Question[] = [
       },
     ]
   },
+  {
+    id: "cable",
+    question: "Welches Kabel findet man am ehesten in deiner Schublade?",
+    options: [
+      {
+        type: "image",
+        label: "Um",
+        alt: "Um",
+        imageSrc: "/images/satisfyer.jpeg",
+        weights: { innocent: 0, cuck: 0, gooner: 10 }
+      },
+      {
+        type: "image",
+        label: "USB-C",
+        alt: "USB-C",
+        imageSrc: "/images/usb.jpg",
+        weights: { innocent: 8, cuck: 1, gooner: 0 }
+      },
+      {
+        type: "image",
+        label: "HDMI",
+        alt: "HDMI",
+        imageSrc: "/images/hdmi.jpeg",
+        weights: { innocent: 2, cuck: 6, gooner: 0 }
+      },
+    ]
+  },
 ]
