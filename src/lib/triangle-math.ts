@@ -71,7 +71,7 @@ function determineResult(i: number, c: number, g: number): FreakyTypeResult {
     };
   }
 
-  if (first.value >= 55 && first.value - second.value >= 20) {
+  if (first.value >= 65 && first.value - second.value >= 20) {
     const dominantResults: Record<string, FreakyTypeResult> = {
       innocent: {
         title: "Reine Seele",
@@ -91,6 +91,28 @@ function determineResult(i: number, c: number, g: number): FreakyTypeResult {
     };
 
     return dominantResults[first.type];
+  }
+
+  if (first.value >= 45 && first.value - second.value >= 15) {
+    const results: Record<string, FreakyTypeResult> = {
+      innocent: {
+        title: "Innocent",
+        description: "Du bist ziemlich brav. Fast schon verdächtig.",
+        emote: "innocent",
+      },
+      cuck: {
+        title: "Cuck",
+        description: "Du bist the Cuck!",
+        emote: "comfi",
+      },
+      gooner: {
+        title: "Gooner",
+        description: "Du bist ein wahrer Gooner",
+        emote: "gooning",
+      },
+    };
+
+    return results[first.type];
   }
 
   const pair = [first.type, second.type].sort().join("-");
