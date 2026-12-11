@@ -431,4 +431,46 @@ export const QUESTIONS: Question[] = [
       },
     ]
   },
+  {
+    id: "gallery",
+    question: "Jemand öffnet deine Galerie",
+    options: [
+      {
+        type: "text",
+        label: "Kein Problem, da ist nichts",
+        weights: { innocent: 3, cuck: 0, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Ich werde etwas nervös",
+        weights: { innocent: 1, cuck: 2, gooner: 1 },
+      },
+      {
+        type: "text",
+        label: "Handy weg. ZOPHORT!!",
+        weights: { innocent: 0, cuck: 0, gooner: 3 },
+      }
+    ]
+  },
+  {
+    id: "discord-status",
+    question: "Wie sieht dein Discord Status aus?",
+    options: [
+      {
+        type: "text",
+        label: "Meist Grün",
+        weights: { innocent: 3, cuck: 0, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Immer Gelb",
+        weights: { innocent: 0, cuck: 3, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Auf Offline gestellt",
+        weights: { innocent: 0, cuck: 0, gooner: 3 },
+      }
+    ]
+  },
 ]
