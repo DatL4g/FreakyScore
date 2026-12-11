@@ -23,23 +23,23 @@ export function HomeScreen({ onStart } : HomeScreenProps) {
         </p>
       </div>
 
-      <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="w-full grid grid-cols-3 gap-2 sm:gap-4">
         <Card className="bg-muted/50 border-none shadow-none">
-          <CardHeader className="p-6 flex flex-col items-center text-center space-y-2">
+          <CardHeader className="p-4 sm:p-6 flex flex-col items-center text-center space-y-2">
             <Emote tag="innocent" className="h-10 w-10" />
             <CardTitle className="text-base">Innocent</CardTitle>
           </CardHeader>
         </Card>
 
         <Card className="bg-muted/50 border-none shadow-none">
-          <CardHeader className="p-6 flex flex-col items-center text-center space-y-2">
+          <CardHeader className="p-4 sm:p-6 flex flex-col items-center text-center space-y-2">
             <Emote tag="comfi" className="h-10 w-10" />
             <CardTitle className="text-base">Cuck</CardTitle>
           </CardHeader>
         </Card>
 
         <Card className="bg-muted/50 border-none shadow-none">
-          <CardHeader className="p-6 flex flex-col items-center text-center space-y-2">
+          <CardHeader className="p-4 sm:p-6 flex flex-col items-center text-center space-y-2">
             <Emote tag="gooning" className="h-10 w-10" />
             <CardTitle className="text-base">Gooner</CardTitle>
           </CardHeader>
