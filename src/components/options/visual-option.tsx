@@ -40,7 +40,7 @@ export function VisualOption({ options, selectedIndex, onSelect }: VisualOptionP
             {option.type === 'image' && (
               <>
                 <img
-                  src={option.imageSrc}
+                  src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${option.imageSrc}`}
                   alt={option.alt}
                   loading="lazy"
                   decoding="async"
