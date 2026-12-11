@@ -17,6 +17,23 @@ export interface Question {
   options: AnswerOption[];
 }
 
+export type QuizMode = 'short' | 'full';
+
+export const QUIZ_MODES: Record<QuizMode, { label: string; description: string; count: number; skips: number }> = {
+  short: {
+    label: "Kurz",
+    description: "13 Fragen",
+    count: 13,
+    skips: 1
+  },
+  full: {
+    label: "Komplett",
+    description: "Alle Fragen",
+    count: 30,
+    skips: 3
+  }
+}
+
 export const QUESTIONS: Question[] = [
   {
     id: "smoking",
@@ -323,5 +340,95 @@ export const QUESTIONS: Question[] = [
         weights: { innocent: 3, cuck: 0, gooner: 0 }
       },
     ]
-  }
+  },
+  {
+    id: "double-meaning",
+    question: "Wie reagierst du auf zweideutige Nachrichten?",
+    options: [
+      {
+        type: "text",
+        label: "Ich verstehe den Wink meistens nicht",
+        weights: { innocent: 3, cuck: 1, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Ich spiele unschuldig",
+        weights: { innocent: 2, cuck: 3, gooner: 1 },
+      },
+      {
+        type: "text",
+        label: "Ich spiele den Ball direkt zurück",
+        weights: { innocent: 0, cuck: 0, gooner: 3 },
+      }
+    ]
+  },
+  {
+    id: "compliments",
+    question: "Wie gehst du mit Komplimenten um?",
+    options: [
+      {
+        type: "text",
+        label: "Ich werde komplett rot",
+        weights: { innocent: 3, cuck: 1, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Ich bedanke mich höflich",
+        weights: { innocent: 2, cuck: 2, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Ich genieße die Aufmerksamkeit",
+        weights: { innocent: 0, cuck: 1, gooner: 3 },
+      }
+    ]
+  },
+  {
+    id: "sexual-innuendos",
+    question: "Wie gehst du mit sexuellen Anspielungen um?",
+    options: [
+      {
+        type: "text",
+        label: "Ich ignoriere sie",
+        weights: { innocent: 2, cuck: 3, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Ich lache und notiere",
+        weights: { innocent: 3, cuck: 1, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Ich lege noch einen drauf",
+        weights: { innocent: 0, cuck: 0, gooner: 3 },
+      }
+    ]
+  },
+  {
+    id: "game",
+    question: "Auf welches Spiel freust du dich abends mit Freunden am meisten?",
+    options: [
+      {
+        type: "image",
+        label: "League of Legends",
+        alt: "League of Legends",
+        imageSrc: "/images/lol.jpg",
+        weights: { innocent: 0, cuck: 10, gooner: 2 }
+      },
+      {
+        type: "image",
+        label: "Repo",
+        alt: "Repo",
+        imageSrc: "/images/repo.webp",
+        weights: { innocent: 0, cuck: 1, gooner: 2 }
+      },
+      {
+        type: "image",
+        label: "Fortnite",
+        alt: "Fortnite",
+        imageSrc: "/images/fortnite.webp",
+        weights: { innocent: 3, cuck: 0, gooner: 2 }
+      },
+    ]
+  },
 ]
