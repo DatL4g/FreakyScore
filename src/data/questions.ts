@@ -198,7 +198,7 @@ export const QUESTIONS: Question[] = [
       },
       {
         type: "text",
-        label: "1h Minuten sinnlos scrollen",
+        label: "1h sinnlos scrollen",
         weights: { innocent: 0, cuck: 1, gooner: 3 },
       }
     ]
