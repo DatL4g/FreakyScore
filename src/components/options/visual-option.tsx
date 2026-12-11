@@ -42,6 +42,8 @@ export function VisualOption({ options, selectedIndex, onSelect }: VisualOptionP
                 <img
                   src={option.imageSrc}
                   alt={option.alt}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-28 sm:h-32 object-cover rounded-md"
                 />
                 {option.label && (

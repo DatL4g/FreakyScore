@@ -30,7 +30,7 @@ export const QUESTIONS: Question[] = [
       {
         type: "text",
         label: "Zigaretten",
-        weights: { innocent: 0, cuck: 0, gooner: 3 },
+        weights: { innocent: 0, cuck: 1, gooner: 2 },
       },
       {
         type: "text",
@@ -56,7 +56,7 @@ export const QUESTIONS: Question[] = [
       {
         type: "text",
         label: "Brötchen mit Aufstrich",
-        weights: { innocent: 0, cuck: 3, gooner: 0 },
+        weights: { innocent: 1, cuck: 2, gooner: 0 },
       }
     ]
   },
@@ -93,7 +93,7 @@ export const QUESTIONS: Question[] = [
       {
         type: "text",
         label: "Irgendwann zwischen 0 und 2 Uhr",
-        weights: { innocent: 1, cuck: 2, gooner: 3 },
+        weights: { innocent: 1, cuck: 2, gooner: 1 },
       },
       {
         type: "text",
@@ -232,6 +232,96 @@ export const QUESTIONS: Question[] = [
         emote: "gulp",
         weights: { innocent: 0, cuck: 1, gooner: 3 },
       }
+    ]
+  },
+  {
+    id: "flirting",
+    question: "Wie sieht dein Flirtverhalten aus?",
+    options: [
+      {
+        type: "text",
+        label: "Ich bin ziemlich direkt",
+        weights: { innocent: 1, cuck: 0, gooner: 3 },
+      },
+      {
+        type: "text",
+        label: "Ich merke meist gar nicht, wenn jemand flirtet",
+        weights: { innocent: 3, cuck: 1, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Ich flirte aus Versehen mit jedem",
+        weights: { innocent: 1, cuck: 1, gooner: 2 },
+      }
+    ]
+  },
+  {
+    id: "party",
+    question: "Was machst du auf einer Party?",
+    options: [
+      {
+        type: "text",
+        label: "Ich unterhalte mich mit allen",
+        weights: { innocent: 2, cuck: 1, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Ich bleibe bei meinen Freunden",
+        weights: { innocent: 3, cuck: 1, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Ich lande irgendwie in einer komplett anderen Gruppe",
+        weights: { innocent: 0, cuck: 1, gooner: 3 },
+      }
+    ]
+  },
+  {
+    id: "early-sleep",
+    question: "Du sagst du gehst früh schlafen",
+    options: [
+      {
+        type: "text",
+        label: "Und mache es tatsächlich",
+        weights: { innocent: 3, cuck: 0, gooner: 0 },
+      },
+      {
+        type: "text",
+        label: "Manchmal klappt es",
+        weights: { innocent: 1, cuck: 2, gooner: 1 },
+      },
+      {
+        type: "text",
+        label: "Eine tägliche Lüge",
+        weights: { innocent: 0, cuck: 0, gooner: 3 },
+      }
+    ]
+  },
+  {
+    id: "youtuber",
+    question: "Welchen YouTuber hast du als Kind geguckt?",
+    options: [
+      {
+        type: "image",
+        label: "Rewi",
+        alt: "Rewi",
+        imageSrc: "/images/rewi.jpg",
+        weights: { innocent: 0, cuck: 1, gooner: 3 }
+      },
+      {
+        type: "image",
+        label: "Paluten",
+        alt: "Paluten",
+        imageSrc: "/images/paluten.jpeg",
+        weights: { innocent: 0, cuck: 3, gooner: 0 }
+      },
+      {
+        type: "image",
+        label: "Gronkh",
+        alt: "Gronkh",
+        imageSrc: "/images/gronkh.jpg",
+        weights: { innocent: 3, cuck: 0, gooner: 0 }
+      },
     ]
   }
 ]

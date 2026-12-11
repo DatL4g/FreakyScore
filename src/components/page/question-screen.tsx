@@ -127,19 +127,19 @@ export function QuestionScreen({ questions, onComplete, onHome }: QuestionScreen
 
         <div className="flex items-center gap-3 pt-2">
           <Button
+            variant="secondary"
+            onClick={handleSkip}
+            disabled={skipsLeft <= 0}
+            className="h-11 px-4 shrink-0 gap-1.5">
+            <span>Skip ({skipsLeft})</span>
+            <ChevronsRight className="h-4 w-4" />
+          </Button>
+
+          <Button
             onClick={handleNext}
             disabled={selectedOption === null}
             className="h-11 flex-1">
             {isLastQuestion ? "Auswertung" : "Weiter"}
-          </Button>
-
-          <Button
-            variant="secondary"
-            onClick={handleSkip}
-            disabled={false}
-            className="h-11 px-4 shrink-0 gap-1.5">
-            <span>Skip ({skipsLeft})</span>
-            <ChevronsRight className="h-4 w-4" />
           </Button>
         </div>
       </div>
