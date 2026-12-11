@@ -473,4 +473,31 @@ export const QUESTIONS: Question[] = [
       }
     ]
   },
+  {
+    id: "game-char",
+    question: "Welcher ist dein liäbst Spiel Charakter?",
+    options: [
+      {
+        type: "image",
+        label: "Leon Kennedy",
+        alt: "Leon Kennedy",
+        imageSrc: "/images/leon.jpg",
+        weights: { innocent: 0, cuck: 0, gooner: 6 }
+      },
+      {
+        type: "image",
+        label: "Jason & Lucia",
+        alt: "Jason & Lucia",
+        imageSrc: "/images/gta.jpg",
+        weights: { innocent: 0, cuck: 6, gooner: 2 }
+      },
+      {
+        type: "image",
+        label: "Link",
+        alt: "Link",
+        imageSrc: "/images/link.jpg",
+        weights: { innocent: 6, cuck: 0, gooner: 0 }
+      },
+    ]
+  },
 ]
